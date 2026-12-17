@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Pronunciation Quest — 7 класс</title>
+<style>
+  :root {
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-dark: #1e40af;
+    --accent: #f59e0b;
+    --text: #1e2433;
+    --muted: #667085;
+    --green: #16a34a;
+    --red: #dc2626;
+    --border: #d9e1ef;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .app {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.10);
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  h1, h2 { margin-top: 0; }
+  h1 { font-size: 24px; line-height: 1.25; }
+  h2 { font-size: 19px; }
+  p { line-height: 1.5; }
+  .muted { color: var(--muted); font-size: 14px; }
+  .field { margin-bottom: 14px; }
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 16px;
+    outline: none;
+    background: #fff;
+  }
+  input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--primary);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease;
+  }
+  .btn:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn:active:not(:disabled) { transform: scale(0.99); }
+  .btn:disabled { background: #b9c7e6; cursor: not-allowed; }
+  .btn-secondary {
+    background: #e8eefc;
+    color: var(--primary-dark);
+  }
+  .btn-secondary:hover:not(:disabled) { background: #d8e3fb; }
+  .btn-danger {
+    background: var(--red);
+    color: #fff;
+  }
+  .btn-danger:hover:not(:disabled) { background: #9e1f1f; }
+  .btn-small { width: auto; padding: 10px 14px; font-size: 14px; }
+  .screen { display: none; animation: fadeIn 0.25s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .progress-bar {
+    height: 10px;
+    background: #e6ecf8;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 16px;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #2563eb, #60a5fa);
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+  .task-word {
+    font-size: 32px;
+    font-weight: 800;
+    text-align: center;
+    margin: 18px 0;
+    letter-spacing: 0.5px;
+  }
+  .task-translation {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 10px;
+  }
+  .timer {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-dark);
+    text-align: center;
+    margin: 8px 0;
+  }
+  .timer.warning { color: var(--red); }
+  .record-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .record-status {
+    text-align: center;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .record-status.recording { color: var(--red); }
+  .record-status.done { color: var(--green); }
+  audio {
+    width: 100%;
+    margin-top: 10px;
+  }
+  .hint-box {
+    background: #fff8e6;
+    border: 1px solid #f3d58a;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    font-size: 14px;
+    display: none;
+  }
+  .hint-box.active { display: block; }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #edf1f9;
+    font-size: 15px;
+  }
+  .result-row:last-child { border-bottom: none; }
+  .alert-error {
+    background: #fdecea;
+    color: #8a1c1c;
+    border: 1px solid #f5c2c0;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: none;
+    font-size: 14px;
+  }
+  .alert-error.active { display: block; }
+  .alert-success {
+    background: #e9f7ee;
+    color: #14532d;
+    border: 1px solid #b7e3c6;
+    padding: 12px;
+    border-radius: 12px;
+    margin-top: 12px;
+    display: none;
+    font-size: 14px;
+  }
+  .alert-success.active { display: block; }
+  .loader {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--primary-dark);
+  }
+  .loader.active { display: flex; }
+  .spinner {
+    width: 20px; height: 20px;
+    border: 3px solid #d7e2f8;
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #eef4ff;
+    color: var(--primary-dark);
+  }
+  @media (max-width: 480px) {
+    .app { padding: 10px; }
+    .card { padding: 16px; }
+    .task-word { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ЭКРАН 1: РЕГИСТРАЦИЯ -->
+  <div id="screenStart" class="screen active">
+    <div class="card">
+      <h1>🎙️ English Pronunciation Quest</h1>
+      <p class="muted">Английский язык, 7 класс. Произнесите слово или фразу правильно и запишите ответ.</p>
+
+      <div class="field">
+        <label for="lastName">Фамилия *</label>
+        <input type="text" id="lastName" placeholder="Введите фамилию">
+      </div>
+      <div class="field">
+        <label for="firstName">Имя *</label>
+        <input type="text" id="firstName" placeholder="Введите имя">
+      </div>
+      <div class="field">
+        <label for="className">Класс *</label>
+        <input type="text" id="className" placeholder="7А">
+      </div>
+      <div class="field">
+        <label for="level">Уровень сложности *</label>
+        <select id="level">
+          <option value="easy">Easy — 3 задания</option>
+          <option value="medium" selected>Medium — 5 заданий</option>
+          <option value="hard">Hard — 7 заданий</option>
+        </select>
+      </div>
+
+      <button class="btn" id="btnStart" disabled>Начать игру</button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 2: ЗАДАНИЕ -->
+  <div id="screenTask" class="screen">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="badge" id="levelBadge">Medium</span>
+        <span class="muted" id="taskCounter">Задание 1 из 5</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+      <p class="muted" id="taskInstruction">Произнесите слово вслух, нажав «Начать запись».</p>
+      <div class="task-word" id="taskWord">—</div>
+      <div class="task-translation" id="taskTranslation"></div>
+
+      <div class="timer" id="timer">⏱ 15 сек</div>
+
+      <div class="hint-box" id="hintBox"></div>
+
+      <div class="record-box">
+        <button class="btn btn-secondary btn-small" id="btnHint">💡 Показать подсказку</button>
+        <button class="btn" id="btnRecord">🎙️ Начать запись</button>
+        <button class="btn btn-danger" id="btnStop" style="display:none;">⏹ Остановить запись</button>
+        <div class="record-status" id="recordStatus">Запись не начата</div>
+        <audio id="audioPlayback" controls style="display:none;"></audio>
+        <button class="btn btn-secondary btn-small" id="btnReset" style="display:none;">🔄 Записать заново</button>
+        <button class="btn" id="btnSubmit" style="display:none;">📤 Отправить ответ</button>
+      </div>
+
+      <div class="loader" id="loader"><span class="spinner"></span> Сохраняем запись...</div>
+      <div class="alert-error" id="errorBox"></div>
+      <div class="alert-success" id="successBox"></div>
+    </div>
+  </div>
+
+  <!-- ЭКРАН 3: РЕЗУЛЬТАТ -->
+  <div id="screenResult" class="screen">
+    <div class="card">
+      <h2>🏆 Игра завершена!</h2>
+      <div id="resultSummary"></div>
+      <button class="btn btn-secondary" id="btnRestart" style="margin-top:16px;">Пройти ещё раз</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Google Apps Script API -->
+
+<script>
+  // ================= ДАННЫЕ ЗАДАНИЙ =================
+  const TASKS = {
+    easy: [
+      { word: 'breakfast', translation: 'завтрак', hint: 'Ударение на первый слог: BREAK-fast.', instruction: 'Произнесите слово вслух.' },
+      { word: 'comfortable', translation: 'удобный', hint: 'Часто произносят «комфтэбл» — 3 слога.', instruction: 'Произнесите слово вслух.' },
+      { word: 'vegetable', translation: 'овощ', hint: 'Три слога: VEG-e-ta-ble.', instruction: 'Произнесите слово вслух.' },
+      { word: 'favourite', translation: 'любимый', hint: 'Два слога: FAV-ourite.', instruction: 'Произнесите слово вслух.' },
+      { word: 'chocolate', translation: 'шоколад', hint: 'Три слога: CHOC-o-late.', instruction: 'Произнесите слово вслух.' }
+    ],
+    medium: [
+      { word: 'environment', translation: 'окружающая среда', hint: 'Ударение на второй слог: en-VI-ron-ment.', instruction: 'Произнесите слово вслух.' },
+      { word: 'interesting', translation: 'интересный', hint: 'Четыре слога: IN-ter-est-ing.', instruction: 'Произнесите слово вслух.' },
+      { word: 'necessary', translation: 'необходимый', hint: 'Три слога: NEC-es-sary.', instruction: 'Произнесите слово вслух.' },
+      { word: 'temperature', translation: 'температура', hint: 'Три слога: TEM-per-a-ture.', instruction: 'Произнесите слово вслух.' },
+      { word: 'opportunity', translation: 'возможность', hint: 'Пять слогов: op-por-TU-ni-ty.', instruction: 'Произнесите слово вслух.' },
+      { word: 'government', translation: 'правительство', hint: 'Три слога: GOV-ern-ment.', instruction: 'Произнесите слово вслух.' }
+    ],
+    hard: [
+      { word: 'pronunciation', translation: 'произношение', hint: 'Пять слогов: pro-nun-ci-A-tion.', instruction: 'Произнесите слово вслух.' },
+      { word: 'comfortable', translation: 'удобный', hint: 'Три слога: COMF-ta-ble.', instruction: 'Произнесите слово вслух.' },
+      { word: 'entrepreneur', translation: 'предприниматель', hint: 'Четыре слога: en-tre-pre-NEUR.', instruction: 'Произнесите слово вслух.' },
+      { word: 'particularly', translation: 'особенно', hint: 'Пять слогов: par-TIC-u-lar-ly.', instruction: 'Произнесите слово вслух.' },
+      { word: 'literature', translation: 'литература', hint: 'Четыре слога: LIT-er-a-ture.', instruction: 'Произнесите слово вслух.' },
+      { word: 'temperature', translation: 'температура', hint: 'Три слога: TEM-per-a-ture.', instruction: 'Произнесите слово вслух.' },
+      { word: 'vegetable', translation: 'овощ', hint: 'Три слога: VEG-e-ta-ble.', instruction: 'Произнесите слово вслух.' },
+      { word: 'successful', translation: 'успешный', hint: 'Три слога: suc-CESS-ful.', instruction: 'Произнесите слово вслух.' }
+    ]
+  };
+
+  const TASKS_COUNT = { easy: 3, medium: 5, hard: 7 };
+  const PREP_TIME = 15;
+
+  let student = { lastName: '', firstName: '', className: '' };
+  let level = 'medium';
+  let currentTasks = [];
+  let currentIndex = 0;
+  let timerInterval = null;
+  let timeLeft = PREP_TIME;
+
+  let mediaRecorder = null;
+  let recordedChunks = [];
+  let recordedBlob = null;
+  let isRecording = false;
+
+  const $ = (id) => document.getElementById(id);
+
+  // ================= ВАЛИДАЦИЯ =================
+  function validateStart() {
+    const ln = $('lastName').value.trim();
+    const fn = $('firstName').value.trim();
+    const cl = $('className').value.trim();
+    $('btnStart').disabled = !(ln && fn && cl);
+  }
+  ['lastName','firstName','className'].forEach(id => {
+    $(id).addEventListener('input', validateStart);
+  });
+
+  // ================= СТАРТ =================
+  $('btnStart').addEventListener('click', () => {
+    student = {
+      lastName: $('lastName').value.trim(),
+      firstName: $('firstName').value.trim(),
+      className: $('className').value.trim()
+    };
+    level = $('level').value;
+
+    const pool = TASKS[level].slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    currentTasks = pool.slice(0, TASKS_COUNT[level]);
+    currentIndex = 0;
+
+    showScreen('screenTask');
+    renderTask();
+  });
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    $(id).classList.add('active');
+  }
+
+  // ================= ЗАДАНИЕ =================
+  function renderTask() {
+    resetRecordingState();
+    const task = currentTasks[currentIndex];
+
+    $('levelBadge').textContent = level === 'easy' ? 'Easy' : level === 'medium' ? 'Medium' : 'Hard';
+    $('taskCounter').textContent = `Задание ${currentIndex + 1} из ${currentTasks.length}`;
+    $('progressFill').style.width = ((currentIndex) / currentTasks.length * 100) + '%';
+    $('taskWord').textContent = task.word;
+    $('taskTranslation').textContent = 'Перевод: ' + task.translation;
+    $('taskInstruction').textContent = task.instruction;
+
+    $('hintBox').textContent = '💡 ' + task.hint;
+    $('hintBox').classList.remove('active');
+
+    $('errorBox').classList.remove('active');
+    $('successBox').classList.remove('active');
+    $('loader').classList.remove('active');
+
+    startTimer();
+  }
+
+  // ================= ТАЙМЕР =================
+  function startTimer() {
+    clearInterval(timerInterval);
+    timeLeft = PREP_TIME;
+    updateTimerUI();
+    $('timer').classList.remove('warning');
+
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerUI();
+      if (timeLeft <= 5) $('timer').classList.add('warning');
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        $('timer').textContent = '⏱ Время вышло!';
+        if (isRecording) stopRecording();
+      }
+    }, 1000);
+  }
+
+  function updateTimerUI() {
+    $('timer').textContent = `⏱ ${timeLeft} сек`;
+  }
+
+  // ================= ЗАПИСЬ =================
+  $('btnHint').addEventListener('click', () => {
+    $('hintBox').classList.toggle('active');
+  });
+
+  $('btnRecord').addEventListener('click', async () => {
+    try {
+      $('errorBox').classList.remove('active');
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Браузер не поддерживает запись с микрофона.');
+      }
+
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      recordedChunks = [];
+      mediaRecorder = new MediaRecorder(stream);
+
+      mediaRecorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) recordedChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach(t => t.stop());
+        recordedBlob = new Blob(recordedChunks, { type: 'audio/webm' });
+        const url = URL.createObjectURL(recordedBlob);
+        const audio = $('audioPlayback');
+        audio.src = url;
+        audio.style.display = 'block';
+        $('recordStatus').textContent = 'Запись готова. Прослушайте или перезапишите.';
+        $('recordStatus').className = 'record-status done';
+        $('btnReset').style.display = 'inline-block';
+        $('btnSubmit').style.display = 'inline-block';
+        $('btnRecord').style.display = 'none';
+        $('btnStop').style.display = 'none';
+        isRecording = false;
+      };
+
+      mediaRecorder.start();
+      isRecording = true;
+      $('recordStatus').textContent = 'Идёт запись...';
+      $('recordStatus').className = 'record-status recording';
+      $('btnRecord').style.display = 'none';
+      $('btnStop').style.display = 'inline-block';
+    } catch (err) {
+      showError('Не удалось начать запись: ' + err.message);
+    }
+  });
+
+  function stopRecording() {
+    if (mediaRecorder && isRecording) {
+      mediaRecorder.stop();
+    }
+  }
+
+  $('btnStop').addEventListener('click', stopRecording);
+
+  $('btnReset').addEventListener('click', resetRecordingState);
+
+  function resetRecordingState() {
+    if (mediaRecorder && isRecording) {
+      try { mediaRecorder.stop(); } catch(e) {}
+    }
+    recordedChunks = [];
+    recordedBlob = null;
+    isRecording = false;
+
+    $('audioPlayback').style.display = 'none';
+    $('audioPlayback').src = '';
+    $('recordStatus').textContent = 'Запись не начата';
+    $('recordStatus').className = 'record-status';
+    $('btnRecord').style.display = 'inline-block';
+    $('btnStop').style.display = 'none';
+    $('btnReset').style.display = 'none';
+    $('btnSubmit').style.display = 'none';
+    $('loader').classList.remove('active');
+    $('successBox').classList.remove('active');
+  }
+
+  // ================= ОТПРАВКА =================
+  $('btnSubmit').addEventListener('click', () => {
+    if (!recordedBlob) {
+      showError('Сначала запишите ответ.');
+      return;
+    }
+
+    $('btnSubmit').disabled = true;
+    $('loader').classList.add('active');
+    $('errorBox').classList.remove('active');
+
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = reader.result.split(',')[1];
+      const task = currentTasks[currentIndex];
+      const fileName = `Audio_${student.lastName}_${student.firstName}_${student.className}_${task.word}_${Date.now()}.webm`;
+
+      const payload = {
+        base64: base64,
+        mime: 'audio/webm',
+        fileName: fileName,
+        studentName: student.lastName + ' ' + student.firstName,
+        className: student.className,
+        taskTitle: 'English Pronunciation Quest',
+        word: task.word,
+        level: level
+      };
+
+     const WEB_APP_URL = 'https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbxBBsADL7X8pd4uwY5JztKunbZ9LSFCgJGb6PvbWnUA9QshiSqjdTK2pALz9TPv6x5k/exec/exec';
+
+fetch(WEB_APP_URL, {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  body: JSON.stringify(payload)
+})
+  .then(res => res.json())
+  .then((res) => {
+    $('loader').classList.remove('active');
+    $('btnSubmit').disabled = false;
+
+    if (!res || !res.ok) {
+      showError('Ошибка сохранения: ' + (res && res.error ? res.error : 'неизвестно'));
+      return;
+    }
+
+    $('successBox').textContent = '✅ Запись сохранена! Переходим к следующему заданию...';
+    $('successBox').classList.add('active');
+
+    setTimeout(nextTask, 1200);
+  })
+  .catch((err) => {
+    $('loader').classList.remove('active');
+    $('btnSubmit').disabled = false;
+    showError('Ошибка отправки: ' + err.message);
+  });
+  }
+
+  function showError(msg) {
+    $('errorBox').textContent = '⚠️ ' + msg;
+    $('errorBox').classList.add('active');
+  }
+
+  // ================= РЕЗУЛЬТАТ =================
+  function showResult() {
+    $('resultSummary').innerHTML = `
+      <div class="result-row"><span>Ученик</span><b>${student.lastName} ${student.firstName}</b></div>
+      <div class="result-row"><span>Класс</span><b>${student.className}</b></div>
+      <div class="result-row"><span>Уровень</span><b>${level === 'easy' ? 'Easy' : level === 'medium' ? 'Medium' : 'Hard'}</b></div>
+      <div class="result-row"><span>Выполнено заданий</span><b>${currentTasks.length}</b></div>
+    `;
+    showScreen('screenResult');
+  }
+
+  $('btnRestart').addEventListener('click', () => {
+    location.reload();
+  });
+</script>
+</body>
+</html>
